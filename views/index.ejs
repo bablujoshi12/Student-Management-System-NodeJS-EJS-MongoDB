@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Whatsapp</title>
+    <link rel="stylesheet" href="/css/index.css" />
+
+</head>
+
+<body>
+    <h3>All students details</h3>
+    <table class="table-container">
+        <tr>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>Branch</th>
+            <th>Semester</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>Action</th>
+
+            <%for(let student of students){%>
+        <tr>
+            <td>
+                <%=student.name%>
+            </td>
+            <td>
+                <%=student.rollNo%>
+            </td>
+            <td>
+                <%=student.branch%>
+            </td>
+            <td>
+                <%=student.semester%>
+            </td>
+            <td>
+                <%= student.email || "None" %>
+            </td>
+            <td>
+                <%= student.phone || "None" %>
+            </td>
+            <td>
+                <%= student.gender%>
+            </td>
+            <td>
+                <%= student.address || "None" %>
+            </td>
+            <td>
+               <div class="actions"> <form method="get" action="/students/<%=student._id%>/edit"><button type="submit">Edit</button></form>
+                <form class="delete-form" method="post" action="/students/<%=student._id%>?_method=DELETE"><button type="submit">Delete</button></form></div>
+            </td>
+        </tr>
+        <%}%>
+    </table>
+    <br />
+    <form method=" get" action="/students/new"><button>New student</button></form>
+
+    <script src="/js/sweetalert2.all.min.js"></script>
+<script src="/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit your chat</title>
+  </head>
+  <link rel="stylesheet" href="/css/new.css" />
+
+<body>
+  <div class="container">
+    <form
+      class="student-form"
+      method="post"
+      action="/students/<%=student._id%>?_method=PUT"
+    >
+      <h3 class="form-title">
+        Edit Student: <%= student.name %>
+      </h3>
+
+      <input
+        class="form-input"
+        type="text"
+        name="name"
+        value="<%=student.name%>"
+        placeholder="Enter your name"
+        required
+      />
+
+      <input
+        class="form-input"
+        type="text"
+        name="rollNo"
+        value="<%=student.rollNo%>"
+        placeholder="Enter your rollNo"
+        required
+      />
+
+      <input
+        class="form-input"
+        type="text"
+        name="branch"
+        value="<%=student.branch%>"
+        placeholder="Enter your branch"
+        required
+      />
+
+      <input
+        class="form-input"
+        type="text"
+        name="semester"
+        value="<%=student.semester%>"
+        placeholder="Enter number of your semester"
+        required
+      />
+
+      <input
+        class="form-input"
+        type="email"
+        name="email"
+        value="<%=student.email%>"
+        placeholder="Enter your email"
+      />
+
+      <input
+        class="form-input"
+        type="number"
+        name="phone"
+        value="<%=student.phone%>"
+        placeholder="Enter your phone"
+      />
+
+      <select class="form-input" name="gender" id="gender">
+        <option value="">Select your gender</option>
+
+        <option value="male" <%= student.gender=="male" ? "selected" : "" %>>
+          Male
+        </option>
+
+        <option value="female" <%= student.gender=="female" ? "selected" : "" %>>
+          Female
+        </option>
+
+        <option value="other" <%= student.gender=="other" ? "selected" : "" %>>
+          Other
+        </option>
+      </select>
+
+      <input
+        class="form-input"
+        type="text"
+        name="address"
+        value="<%=student.address%>"
+        placeholder="Enter your address"
+      />
+
+      <button class="submit-btn">Update Student</button>
+    </form>
+  </div>
+</body>
+</html>
